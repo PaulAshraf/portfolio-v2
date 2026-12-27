@@ -22,6 +22,7 @@
     "focus-visible": "^5.2.0",
     "next": "16.4.6",
     "postcss-focus-visible": "^6.0.4",
+    "posthog-js": "1.458.9",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remark-gfm": "^4.0.1",
