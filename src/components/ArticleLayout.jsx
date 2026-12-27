@@ -1,7 +1,9 @@
+import { useRef } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import Giscus from '@giscus/react'
 
+import { useArticleRead } from '@/hooks/useAnalytics'
 import { useIsDark } from '@/hooks/useIsDark'
 
 function blogLink(path) {
@@ -20,6 +22,10 @@ export function ArticleLayout({ isRssFeed = false, ...props }) {
 function ArticlePage({ children, meta }) {
   let isDark = useIsDark()
   let isFilm = meta.section === 'film'
+  let proseRef = useRef(null)
+  let endRef = useRef(null)
+
+  useArticleRead({ proseRef, endRef, slug: meta.url, section: meta.section })
 
   return (
     <>
@@ -82,8 +88,10 @@ function ArticlePage({ children, meta }) {
             <h1 className="title">{meta.title}</h1>
           </div>
         </section>
-        <div className="prose">{children}</div>
-        <section className="sec discussion">
+        <div className="prose" ref={proseRef}>
+          {children}
+        </div>
+        <section className="sec discussion" ref={endRef}>
           <h2 className="sec-label">Discussion</h2>
           <div className="sec-body">
             <Giscus

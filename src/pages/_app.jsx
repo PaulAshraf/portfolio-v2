@@ -2,6 +2,7 @@ import { Bricolage_Grotesque, IBM_Plex_Mono } from 'next/font/google'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { useAnalytics } from '@/hooks/useAnalytics'
 
 import '@/styles/tailwind.css'
 import 'focus-visible'
@@ -26,6 +27,8 @@ const fontVariables = [plexMono, bricolage]
   .join(' ')
 
 export default function App({ Component, pageProps }) {
+  useAnalytics()
+
   return (
     <div className={`site ${fontVariables}`}>
       <div className="wrap">

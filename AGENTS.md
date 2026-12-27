@@ -28,6 +28,14 @@ All posts are served at `/blog/<slug>` whatever their section, so old links keep
 
 Enormous headlines over generous text (18px body, 19px prose), and no rules, borders or boxes. Bricolage Grotesque (variable, optical size axis) for both display and text, IBM Plex Mono for labels, dates and code. All styles live in `src/styles/site.css` as plain CSS on semantic classes, with color tokens on `:root` and `.dark`. Page building blocks (`Section`, `Row`, `Entry`) are in `src/components/Log.jsx`.
 
+## Analytics
+
+PostHog Cloud, in a project used only by this site. `src/lib/analytics.js` loads it when the browser is idle; `src/hooks/useAnalytics.js` wires it into `_app.jsx` and `ArticleLayout.jsx`.
+
+- Both `NEXT_PUBLIC_POSTHOG_TOKEN` and `NEXT_PUBLIC_POSTHOG_HOST` must be set at build time, otherwise analytics is a silent no-op. The host has a default in `.env`; the token belongs in Vercel, Production only.
+- Events: `$pageview`, `$pageleave`, `article_read`, `outbound_link_clicked`, `contact_clicked`, `cv_downloaded`. Keep the list short.
+- It runs in cookieless mode, so there is no consent banner. Do not add cookies, `identify` or session replay without revisiting that.
+
 ## Commands
 
 Node 22 (pinned in `package.json` `engines`; Vercel uses it too). The build command lives in `vercel.json`, which overrides the Vercel dashboard setting.
