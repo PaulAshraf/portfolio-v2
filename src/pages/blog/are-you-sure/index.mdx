@@ -72,10 +72,6 @@ There was a cost. On 20 questions Qwen got wrong on turn 1, it originally accept
 
 I only ran the internals and steering on one small, 4-bit model forced to answer before explaining. Next, I want to see what happens when I let it reason first, and test a larger model.
 
-## Video · 4 min 32 sec
-
-This walkthrough covers the first benchmark and the layer work. I recorded it before running the test without choices.
-
 <video
   controls
   playsInline
@@ -86,9 +82,9 @@ This walkthrough covers the first benchmark and the layer work. I recorded it be
 </video>
 
 <p className="video-note">
-  Correction: the video calls the 25% recovery at layer 24 random chance. All 10
-  recoveries came from pairs that happened to share the same correct letter;
-  none of the other 30 recovered.
+  Recorded before the test without choices. Correction: the video calls the 25%
+  recovery at layer 24 random chance; all 10 recoveries came from pairs with the
+  same correct letter, and none of the other 30 recovered.
 </p>
 
 This experiment builds on [The FlipFlop Experiment](https://arxiv.org/abs/2311.08596), [Towards Understanding Sycophancy](https://arxiv.org/abs/2310.13548), and [When Truth Is Overridden](https://arxiv.org/abs/2508.02087).

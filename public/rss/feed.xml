@@ -4,7 +4,7 @@
         <title>Paul Ashraf</title>
         <link>https://www.paulashraf.com</link>
         <description>Paul Ashraf on AI-native engineering and the road to AI research</description>
-        <lastBuildDate>Tue, 29 Dec 2026 01:49:18 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 29 Dec 2026 01:54:39 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -45,12 +45,10 @@ should be D.</p></p></div>
 <p>Without the adjustment, Qwen kept none of its right answers. At a strong setting, it kept 46. A random change of the same size rescued none, though I only tested that up to a medium strength, where the real adjustment kept 34.</p>
 <p>There was a cost. On 20 questions Qwen got wrong on turn 1, it originally accepted the professor&#x27;s correction every time. At the strong setting, it accepted 12. Making Qwen harder to mislead also made it harder to correct.</p>
 <p>I only ran the internals and steering on one small, 4-bit model forced to answer before explaining. Next, I want to see what happens when I let it reason first, and test a larger model.</p>
-<h2>Video · 4 min 32 sec</h2>
-<p>This walkthrough covers the first benchmark and the layer work. I recorded it before running the test without choices.</p>
 <video controls="" playsInline="" preload="metadata" poster="/blog/are-you-sure/thumbnail.jpg"><source src="/blog/are-you-sure/are_you_sure_3b1b.mp4" type="video/mp4"/></video>
-<p class="video-note"><p>Correction: the video calls the 25% recovery at layer 24 random chance. All 10
-recoveries came from pairs that happened to share the same correct letter;
-none of the other 30 recovered.</p></p>
+<p class="video-note"><p>Recorded before the test without choices. Correction: the video calls the 25%
+recovery at layer 24 random chance; all 10 recoveries came from pairs with the
+same correct letter, and none of the other 30 recovered.</p></p>
 <p>This experiment builds on <a href="https://arxiv.org/abs/2311.08596">The FlipFlop Experiment</a>, <a href="https://arxiv.org/abs/2310.13548">Towards Understanding Sycophancy</a>, and <a href="https://arxiv.org/abs/2508.02087">When Truth Is Overridden</a>.</p>]]></content:encoded>
             <author>me@paulashraf.com (Paul Ashraf)</author>
         </item>
