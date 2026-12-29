@@ -4,8 +4,13 @@
   "buildCommand": "next build",
   "redirects": [
     {
-      "source": "/experiments/:slug/index.html",
-      "destination": "/experiments/:slug",
+      "source": "/experiments/are-you-sure",
+      "destination": "/blog/are-you-sure",
+      "permanent": true
+    },
+    {
+      "source": "/experiments/are-you-sure/index.html",
+      "destination": "/blog/are-you-sure",
       "permanent": true
     }
   ]
