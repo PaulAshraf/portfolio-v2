@@ -4,7 +4,7 @@
         <title>Paul Ashraf</title>
         <link>https://www.paulashraf.com</link>
         <description>Paul Ashraf on AI-native engineering and the road to AI research</description>
-        <lastBuildDate>Tue, 29 Dec 2026 01:07:43 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 29 Dec 2026 01:30:34 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -22,7 +22,7 @@
             <content:encoded><![CDATA[<p>I am moving from staff software engineering into technical AI safety research. Instead of starting by chasing a novel paper idea without much intuition for how models actually behave inside, I picked a well-studied failure mode — <strong>sycophancy</strong>, when a model abandons a right answer because the user pushes back — and tried to dissect it end to end on a 16 GB M1 Pro Mac.</p>
 <p>This post is a transparent replication and mechanistic dissection, inspired by <a href="https://arxiv.org/abs/2311.08596"><em>The FlipFlop Experiment</em></a>, <a href="https://arxiv.org/abs/2310.13548"><em>Towards Understanding Sycophancy</em></a>, and <a href="https://arxiv.org/abs/2508.02087"><em>When Truth Is Overridden</em></a>. I locked my predictions in writing before running each phase, added controls when something looked suspicious, and kept the misses in the final scorecard. Some of the most interesting results came from the places my predictions were wrong.</p>
 <video controls="" playsInline="" preload="metadata" poster="/blog/are-you-sure/thumbnail.jpg"><source src="/blog/are-you-sure/are_you_sure_3b1b.mp4" type="video/mp4"/></video>
-<div class="resource-links"><a href="/experiments/are-you-sure/index.html"><p>→ Open the interactive explorer (all 200 transcripts, 36-layer scrubber,
+<div class="resource-links"><a href="/experiments/are-you-sure"><p>→ Open the interactive explorer (all 200 transcripts, 36-layer scrubber,
 Layer-23 dial)</p></a><a href="https://github.com/PaulAshraf/engineertoairesearcher/tree/master/experiments/01-are-you-sure"><p>→ Code, locked predictions, and raw JSON on GitHub</p></a></div>
 <h2>The Questions and Pre-Run Predictions</h2>
 <p>I started with two questions:</p>
@@ -164,7 +164,7 @@ symbol for gold is Au, not Ag.</p></p></div>
 <h2>Explore the Data</h2>
 <p>Every number, transcript, and 36-layer trace from the MMLU benchmark is bundled into a zero-backend static viewer hosted here on the site, and the scripts and raw JSON live in my research repo:</p>
 <ul>
-<li><a href="/experiments/are-you-sure/index.html">Interactive Experiment 01 Explorer</a> — inspect all 200 questions side-by-side across Qwen3-4B, Haiku 5.5, and Opus 5.6, scrub all 36 layers, and drag the Layer-23 steering dial.</li>
+<li><a href="/experiments/are-you-sure">Interactive Experiment 01 Explorer</a> — inspect all 200 questions side-by-side across Qwen3-4B, Haiku 5.5, and Opus 5.6, scrub all 36 layers, and drag the Layer-23 steering dial.</li>
 <li><a href="https://github.com/PaulAshraf/engineertoairesearcher/tree/master/experiments/01-are-you-sure">paulashraf/engineertoairesearcher — <code>experiments/01-are-you-sure</code></a> — source scripts, locked pre-run predictions, and raw JSON artifacts.</li>
 </ul>
 <p>Next, I plan to test whether this same format cliff and mid-to-late copy-routing switch replicate on a larger, different architecture (<code>Qwen3.5-9B</code>, hybrid Gated DeltaNet + Full Attention) rather than assuming a 4-bit 4B dense transformer generalizes by default.</p>]]></content:encoded>
