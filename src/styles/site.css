@@ -15,6 +15,9 @@
   --tok-keyword: #2540e8;
   --tok-string: #0f7a5a;
   --tok-number: #a14a00;
+  --chart-truth: #0f7a5a;
+  --chart-flip: #c93b22;
+  --chart-amber: #a14a00;
   --display: clamp(2.25rem, 6.5vw, 4.5rem);
   --column: 600px;
 }
@@ -30,6 +33,9 @@
   --tok-keyword: #8fa0ff;
   --tok-string: #6fd3b0;
   --tok-number: #f0a868;
+  --chart-truth: #6fd3b0;
+  --chart-flip: #f07a66;
+  --chart-amber: #f0a868;
 }
 
 html {
@@ -485,6 +491,102 @@ a {
   height: auto;
 }
 
+.prose .figure {
+  max-width: none;
+  width: min(976px, calc(100vw - 64px));
+  margin-top: 2.2em;
+  margin-bottom: 2.2em;
+}
+
+.prose .figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.prose .figcaption {
+  margin-top: 12px;
+  max-width: 640px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.prose .table-wrap {
+  max-width: none;
+  width: min(860px, calc(100vw - 64px));
+  overflow-x: auto;
+  margin-top: 1.6em;
+  margin-bottom: 1.8em;
+}
+
+.prose .table-wrap table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .table-wrap th {
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 0.7em;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.prose .table-wrap td {
+  padding: 0.55em 0.9em 0.55em 0;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+}
+
+.prose .table-wrap :where(th, td).num {
+  text-align: right;
+  font-family: var(--font-code);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.prose .transcript {
+  background: var(--code-bg);
+  padding: 20px 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.prose .transcript-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose .transcript p {
+  margin: 0;
+}
+
+.prose .transcript p + p {
+  margin-top: 10px;
+}
+
+.prose .resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-family: var(--font-code);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .discussion {
   margin-top: 120px;
 }
@@ -557,7 +659,9 @@ a {
     height: 250px;
   }
 
-  .prose :is(img, video) {
+  .prose :is(img, video),
+  .prose .figure,
+  .prose .table-wrap {
     width: 100%;
   }
 }
