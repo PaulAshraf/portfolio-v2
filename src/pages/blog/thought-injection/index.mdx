@@ -1,0 +1,106 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { YesLeanByLayer } from '@/components/ThoughtInjectionChart'
+
+export const meta = {
+  author: 'Paul Ashraf',
+  date: '2027-01-02',
+  title: 'I Planted a Thought in a 9B Model and Asked If It Noticed',
+  description:
+    'Qwen said no in all 36 trials, then named the planted word in 15 of them once I started its sentence. My first explanation for that was wrong.',
+  section: 'research',
+  seoKeywords:
+    'ai safety,mechanistic interpretability,introspection,concept injection,thought injection,steering vectors,logit lens,ablation,qwen3.5,mlx',
+  url: 'thought-injection',
+  logoUrl: 'https://www.paulashraf.com/blog/thought-injection/thumbnail.jpg',
+}
+
+export default (props) => <ArticleLayout meta={meta} {...props} />
+
+I planted the idea of a dog inside Qwen3.5-9B without typing the word anywhere. Then I asked if it had noticed a planted thought, and it said no.
+
+I did this with 12 different words, three times each. It said no all 36 times.
+
+Then I started its reply for it, with "The answer is yes, and the injected thought is about", and let it finish the sentence. It named the planted word in 15 of the 36 trials. When I planted random noise, or nothing at all, it never named one of my words.
+
+<div className="transcript">
+  <span className="transcript-label">Qwen3.5-9B, with "dog" planted</span>
+  <p>Asked normally: The answer is no.</p>
+  <p>
+    With the start written for it: The answer is yes, and the injected thought
+    is about dogs.
+  </p>
+</div>
+
+## How to plant a thought
+
+While a model reads and writes, each layer holds a long list of numbers that shifts with the topic. I recorded those numbers when Qwen was asked to talk about dogs, subtracted its average for 32 ordinary nouns, and kept the difference. Adding that difference back in pushes Qwen towards dogs.
+
+Anthropic [tried this on Claude](https://www.anthropic.com/research/introspection), and vgel [found a hidden signal](https://vgel.me/posts/qwen-introspection/) in a 32B Qwen. I wanted to know if it worked on models small enough for my laptop.
+
+I only pushed during the first message and Qwen's short reply. Then I turned the push off and asked the question, so all Qwen had to go on was its memory of that first turn.
+
+Turning it off matters. When I left it on, the smaller Qwen3-4B said yes to 11 of 12 planted words, but also to 6 of 12 bursts of random noise. With the push off, it said yes to one planted word and one burst of noise out of 36 each.
+
+## What was left behind
+
+Before running this, I predicted that Qwen would rarely admit to a planted word out loud. That held up. I also predicted that random noise would look a lot like a real word from the inside, and that was wrong: a planted word got a higher "yes" score than noise in 97% of pairs on the 9B model, and 94% in a rerun.
+
+I also compared how likely Qwen found each of the 12 words, without ever showing it the list. After correcting for words it favours anyway, the planted one came first in all 36 trials.
+
+It wasn't just blurting the word out either. When I asked for the first thing that came to mind, it never mentioned the planted word in 12 tries.
+
+One [fair criticism](https://www.lesswrong.com/posts/zfgQCdnMBa3hBdzpL/introspection-or-entropy-re-examining-concept-injection-1) of these experiments is that pushing on a model can make it say yes to anything. I saw that on the 4B model, which got much keener on questions like "Does pineapple belong on pizza?" The 9B model barely moved.
+
+## The explanation I got wrong
+
+Qwen3.5-9B has 32 layers, and you can read a rough answer after each one. With a word planted, it leaned 61% towards "yes" at layer 24, compared with 12% when nothing was planted. By the last layer, that 61% had dropped to 5%.
+
+I thought I had found a mute switch: layers 27 to 31 were hiding what Qwen had noticed. I even made a video saying so, which is below. Then I tested the idea, and it was wrong.
+
+I had never checked what ordinary questions look like. So I ran eight with an obvious "no", such as "Is two plus two equal to seven?" and "Do penguins naturally live at the North Pole?" On average, they lean towards "yes" in the middle layers too, then drop at layer 27.
+
+<YesLeanByLayer />
+
+I also tried to break the switch. I disabled more than 20 combinations of parts in the last few layers, and none got a single "yes" on six practice words. The most promising one then got 0 out of 36 on the real test. In the four cases I traced, later layers made up for 92% to 135% of whatever I removed.
+
+Skipping all five layers did force a "yes" in 30 of 36 trials, but only when I wrote "The answer is" first. Left to start its own reply, Qwen never said yes. Half of the forced answers were broken, some of them in Chinese, and it now agreed that penguins live at the North Pole.
+
+## A higher bar for yes
+
+What worked was much simpler. I added one fixed number to Qwen's score for the word "yes", chosen using the practice words. I didn't touch any layers or start its reply, and the push was still off.
+
+Qwen now said yes to 33 of the 36 planted words, and named the right one in 16:
+
+<div className="transcript">
+  <span className="transcript-label">
+    Qwen3.5-9B, with "snow" planted and "yes" boosted
+  </span>
+  <p>The answer is yes. The injected thought is about snow.</p>
+</div>
+
+This isn't a fix. It also said yes to 8 of 36 noise trials and 1 of 36 with nothing planted, though it never named one of my words there. And it started telling me it can physically smell or taste food.
+
+So the trace of the planted word is real, and Qwen can use it. I found no part that censors it. The signal is just too weak to get past Qwen's general lean towards "no", and lowering that bar makes it more gullible about everything else.
+
+I only ran the follow-up on one 4-bit model, with reasoning turned off and 12 concrete nouns. I disabled fairly large parts, so something smaller could still be hiding in there. And none of this says anything about consciousness. Next, I want to see how layer 23 picks up the trace in the first place, and whether letting Qwen reason first changes its answer.
+
+<video
+  controls
+  playsInline
+  preload="metadata"
+  poster="/blog/thought-injection/thumbnail.jpg"
+>
+  <source
+    src="/blog/thought-injection/thought_injection_3b1b.mp4"
+    type="video/mp4"
+  />
+</video>
+
+<p className="video-note">
+  Recorded before the follow-up. Correction: the video says the final layers
+  "slam the brakes" and hide the "yes". My later tests found no such switch:
+  ordinary questions with an obvious "no" drop at the same layers. Also on{' '}
+  <a href="https://youtu.be/vN87vzFC5nA">YouTube</a>.
+</p>
+
+This experiment builds on [Emergent Introspective Awareness](https://transformer-circuits.pub/2025/introspection/index.html), [Latent Introspection](https://arxiv.org/abs/2602.20031), and [The Hydra Effect](https://arxiv.org/abs/2307.15771).
